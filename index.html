@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+
+
+
+    body{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: rgb(209, 211, 213);
+    }
+
+    div{
+      /* border: 2px solid black; */
+      width: 100%;
+      text-align: center;
+    }
+
+    input{
+      width: 220px;
+      padding: 9px;
+      border-radius: 6px;
+      margin: 5px;
+      border: 2px solid;
+    }
+
+
+    input:focus{
+
+      box-shadow: 0 0 12px 1px rgb(31, 194, 212);
+
+    }
+
+
+     button{
+      padding: 9px;
+      width: 110px;
+      border-radius: 6px;
+      border: 2px solid;
+      font-size: 1rem;
+      transition:  all 0.5s ease;
+      background-color: rgb(191, 209, 224);
+    }
+
+    button:hover{
+      background-color: black;
+      color: white;
+    }
+
+
+    marquee{
+      width: 500px;
+
+    }
+
+
+
+
+  </style>
+</head>
+
+<body>
+
+
+ 
+
+  <div>
+    <marquee behavior="alternate" scrollamount="6" direction="" onmouseover="this.stop()" onmouseout="this.start()">FREEBORN LEARNING WEB DEV...</marquee>
+
+     <h3>CHECK YOUR STATUS IF YOU ARE OLD ENOUGH TO DRIVE.</h3>
+
+    
+  <input type="text" id="first" placeholder="Enter Your Age">
+  <input type="text" id="second" placeholder="Enter True / False for license">
+  <br>
+  <button>Check</button>
+  <br>
+  <br>
+  <br>
+  <p></p>
+  <span></span>
+
+
+  </div>
+
+
+  
+
+
+  <script>
+
+
+    let first = document.getElementById("first");
+    let second = document.getElementById("second");
+    const btn = document.querySelector("button");
+    let message = document.querySelector("p");
+    let errorMsg = document.querySelector("span");
+
+
+
+    
+    function gift() {
+
+
+      message.textContent = "";
+
+
+      if (first.value.trim() === "") {
+        message.textContent = "Please enter your age, and enter True / False for license.";
+        return;
+
+      }
+
+
+      let age = Number(first.value.trim());
+
+
+
+      if (isNaN(age) || age <= 0) {
+        message.textContent = "Please only numbers are allowed and must be greater than 0.";
+        return;
+      }
+
+
+      if (age < 18) {
+        message.textContent = "You are not old enough to drive";
+        return;
+      }
+
+
+
+        if (second.value.trim().toLowerCase() === "true") {
+
+          message.textContent = "You are old enough to drive and you have your license";
+          return;
+        }
+
+        else if (second.value.trim().toLowerCase() === "false") {
+
+          message.textContent = "You are old enough to drive but you do not have your license!";
+          return;
+        }
+
+
+      else {
+        message.textContent = "Please enter True / False to indicate your license status in the license field.";
+        return;
+      }
+
+
+
+    }
+
+
+    first.addEventListener("input", () => {
+
+      message.textContent = "";
+
+
+    });
+
+
+    second.addEventListener("input", () => {
+
+      message.textContent = "";
+
+
+    });
+
+
+
+    btn.addEventListener("click", gift);
+
+    
+
+
+
+
+  </script>
+
+
+</body>
+
+</html>
